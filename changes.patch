@@ -1,0 +1,1069 @@
+diff --git a/src/App.js b/src/App.js
+--- a/src/App.js
++++ b/src/App.js
+@@ -1,25 +1,32 @@
+ import React from 'react';
+-import logo from './logo.svg';
++import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+ import './App.css';
++import Navigation from './components/Navigation';
++import Home from './pages/Home';
++import Dashboard from './pages/Dashboard';
++import Products from './pages/Products';
++import Footer from './components/Footer';
++import { ThemeProvider } from './context/ThemeContext';
+ 
+ function App() {
+   return (
+-    <div className="App">
+-      <header className="App-header">
+-        <img src={logo} className="App-logo" alt="logo" />
+-        <p>
+-          Edit <code>src/App.js</code> and save to reload.
+-        </p>
+-        <a
+-          className="App-link"
+-          href="https://reactjs.org"
+-          target="_blank"
+-          rel="noopener noreferrer"
+-        >
+-          Learn React
+-        </a>
+-      </header>
+-    </div>
++    <ThemeProvider>
++      <Router>
++        <div className="App">
++          <Navigation />
++          <main className="main-content">
++            <Routes>
++              <Route path="/" element={<Home />} />
++              <Route path="/dashboard" element={<Dashboard />} />
++              <Route path="/products" element={<Products />} />
++            </Routes>
++          </main>
++          <Footer />
++        </div>
++      </Router>
++    </ThemeProvider>
+   );
+ }
+ 
+ export default App;
+
+diff --git a/src/App.css b/src/App.css
+--- a/src/App.css
++++ b/src/App.css
+@@ -1,38 +1,115 @@
+-.App {
+-  text-align: center;
++:root {
++  --primary-color: #2e7d32;
++  --primary-dark: #1b5e20;
++  --primary-light: #4caf50;
++  --secondary-color: #ff6f00;
++  --background-color: #f5f5f5;
++  --surface-color: #ffffff;
++  --text-primary: #212121;
++  --text-secondary: #757575;
++  --border-radius: 8px;
++  --shadow-sm: 0 2px 4px rgba(0,0,0,0.1);
++  --shadow-md: 0 4px 6px rgba(0,0,0,0.1);
++  --shadow-lg: 0 10px 15px rgba(0,0,0,0.1);
++  --transition: all 0.3s ease;
+ }
+ 
+-.App-logo {
+-  height: 40vmin;
+-  pointer-events: none;
++* {
++  margin: 0;
++  padding: 0;
++  box-sizing: border-box;
+ }
+ 
+-@media (prefers-reduced-motion: no-preference) {
+-  .App-logo {
+-    animation: App-logo-spin infinite 20s linear;
+-  }
++body {
++  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
++  background-color: var(--background-color);
++  color: var(--text-primary);
++  line-height: 1.6;
+ }
+ 
+-.App-header {
+-  background-color: #282c34;
++.App {
++  min-height: 100vh;
++  display: flex;
++  flex-direction: column;
++}
++
++.main-content {
++  flex: 1;
++  padding: 2rem;
++  max-width: 1200px;
++  margin: 0 auto;
++  width: 100%;
++}
++
++/* Button Styles */
++.btn {
++  display: inline-flex;
++  align-items: center;
++  justify-content: center;
++  padding: 0.75rem 1.5rem;
++  border: none;
++  border-radius: var(--border-radius);
++  font-weight: 600;
++  cursor: pointer;
++  transition: var(--transition);
++  text-decoration: none;
++  font-size: 1rem;
++}
++
++.btn-primary {
++  background-color: var(--primary-color);
++  color: white;
++}
++
++.btn-primary:hover {
++  background-color: var(--primary-dark);
++  transform: translateY(-2px);
++  box-shadow: var(--shadow-md);
++}
++
++.btn-secondary {
++  background-color: transparent;
++  color: var(--primary-color);
++  border: 2px solid var(--primary-color);
++}
++
++.btn-secondary:hover {
++  background-color: var(--primary-color);
++  color: white;
++}
++
++/* Card Styles */
++.card {
++  background: var(--surface-color);
++  border-radius: var(--border-radius);
++  padding: 1.5rem;
++  box-shadow: var(--shadow-sm);
++  transition: var(--transition);
++}
++
++.card:hover {
++  box-shadow: var(--shadow-lg);
++  transform: translateY(-4px);
++}
++
++/* Responsive Design */
++@media (max-width: 768px) {
++  .main-content {
++    padding: 1rem;
++  }
++  
++  .btn {
++    width: 100%;
++  }
++}
++
++/* Loading Spinner */
++.spinner {
++  width: 40px;
++  height: 40px;
++  border: 4px solid var(--background-color);
++  border-top: 4px solid var(--primary-color);
++  border-radius: 50%;
++  animation: spin 1s linear infinite;
++}
++
++@keyframes spin {
++  0% { transform: rotate(0deg); }
++  100% { transform: rotate(360deg); }
++}
++
++/* Utility Classes */
++.text-center { text-align: center; }
++.mt-1 { margin-top: 0.5rem; }
++.mt-2 { margin-top: 1rem; }
++.mt-3 { margin-top: 1.5rem; }
++.mb-1 { margin-bottom: 0.5rem; }
++.mb-2 { margin-bottom: 1rem; }
++.mb-3 { margin-bottom: 1.5rem; }
++.flex { display: flex; }
++.flex-col { flex-direction: column; }
++.items-center { align-items: center; }
++.justify-between { justify-content: space-between; }
++.gap-1 { gap: 0.5rem; }
++.gap-2 { gap: 1rem; }
++.grid {
++  display: grid;
++  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
++  gap: 2rem;
+ }
+ 
+-@keyframes App-logo-spin {
+-  from {
+-    transform: rotate(0deg);
+-  }
+-  to {
+-    transform: rotate(360deg);
+-  }
++/* Dark Mode Support */
++@media (prefers-color-scheme: dark) {
++  :root {
++    --background-color: #121212;
++    --surface-color: #1e1e1e;
++    --text-primary: #ffffff;
++    --text-secondary: #b0b0b0;
++  }
+ }
+
+diff --git a/src/components/Navigation.js b/src/components/Navigation.js
+new file mode 100644
+--- /dev/null
++++ b/src/components/Navigation.js
+@@ -0,0 +1,56 @@
++import React, { useState } from 'react';
++import { Link, useLocation } from 'react-router-dom';
++import './Navigation.css';
++
++const Navigation = () => {
++  const [isOpen, setIsOpen] = useState(false);
++  const location = useLocation();
++
++  const navItems = [
++    { path: '/', label: 'Home' },
++    { path: '/dashboard', label: 'Dashboard' },
++    { path: '/products', label: 'Products' },
++  ];
++
++  const toggleMenu = () => setIsOpen(!isOpen);
++
++  return (
++    <nav className="navigation">
++      <div className="nav-container">
++        <Link to="/" className="nav-logo">
++          <span className="logo-icon">🌾</span>
++          <span className="logo-text">Agrolink</span>
++        </Link>
++
++        <button 
++          className="nav-toggle" 
++          onClick={toggleMenu}
++          aria-label="Toggle navigation"
++        >
++          <span className={`hamburger ${isOpen ? 'active' : ''}`}></span>
++        </button>
++
++        <ul className={`nav-menu ${isOpen ? 'active' : ''}`}>
++          {navItems.map((item) => (
++            <li key={item.path} className="nav-item">
++              <Link
++                to={item.path}
++                className={`nav-link ${location.pathname === item.path ? 'active' : ''}`}
++                onClick={() => setIsOpen(false)}
++              >
++                {item.label}
++              </Link>
++            </li>
++          ))}
++          <li className="nav-item">
++            <button className="btn btn-primary nav-cta">
++              Get Started
++            </button>
++          </li>
++        </ul>
++      </div>
++    </nav>
++  );
++};
++
++export default Navigation;
+
+diff --git a/src/components/Navigation.css b/src/components/Navigation.css
+new file mode 100644
+--- /dev/null
++++ b/src/components/Navigation.css
+@@ -0,0 +1,115 @@
++.navigation {
++  background-color: var(--surface-color);
++  box-shadow: var(--shadow-sm);
++  position: sticky;
++  top: 0;
++  z-index: 1000;
++}
++
++.nav-container {
++  max-width: 1200px;
++  margin: 0 auto;
++  padding: 1rem 2rem;
++  display: flex;
++  justify-content: space-between;
++  align-items: center;
++}
++
++.nav-logo {
++  display: flex;
++  align-items: center;
++  gap: 0.5rem;
++  text-decoration: none;
++  color: var(--text-primary);
++  font-weight: bold;
++  font-size: 1.5rem;
++}
++
++.logo-icon {
++  font-size: 2rem;
++}
++
++.nav-menu {
++  display: flex;
++  list-style: none;
++  gap: 2rem;
++  align-items: center;
++}
++
++.nav-link {
++  text-decoration: none;
++  color: var(--text-secondary);
++  font-weight: 500;
++  transition: var(--transition);
++  position: relative;
++}
++
++.nav-link:hover,
++.nav-link.active {
++  color: var(--primary-color);
++}
++
++.nav-link::after {
++  content: '';
++  position: absolute;
++  bottom: -4px;
++  left: 0;
++  width: 0;
++  height: 2px;
++  background-color: var(--primary-color);
++  transition: var(--transition);
++}
++
++.nav-link:hover::after,
++.nav-link.active::after {
++  width: 100%;
++}
++
++.nav-toggle {
++  display: none;
++  background: none;
++  border: none;
++  cursor: pointer;
++  padding: 0.5rem;
++}
++
++.hamburger {
++  display: block;
++  width: 25px;
++  height: 3px;
++  background-color: var(--text-primary);
++  position: relative;
++  transition: var(--transition);
++}
++
++.hamburger::before,
++.hamburger::after {
++  content: '';
++  position: absolute;
++  width: 25px;
++  height: 3px;
++  background-color: var(--text-primary);
++  transition: var(--transition);
++}
++
++.hamburger::before { top: -8px; }
++.hamburger::after { top: 8px; }
++
++.hamburger.active {
++  background-color: transparent;
++}
++
++.hamburger.active::before {
++  transform: rotate(45deg);
++  top: 0;
++}
++
++.hamburger.active::after {
++  transform: rotate(-45deg);
++  top: 0;
++}
++
++@media (max-width: 768px) {
++  .nav-toggle {
++    display: block;
++  }
++  
++  .nav-menu {
++    position: fixed;
++    left: -100%;
++    top: 70px;
++    flex-direction: column;
++    background-color: var(--surface-color);
++    width: 100%;
++    text-align: center;
++    transition: 0.3s;
++    box-shadow: var(--shadow-lg);
++    padding: 2rem 0;
++    gap: 1.5rem;
++  }
++  
++  .nav-menu.active {
++    left: 0;
++  }
++  
++  .nav-cta {
++    margin-top: 1rem;
++  }
++}
+
+diff --git a/src/components/LoadingSpinner.js b/src/components/LoadingSpinner.js
+new file mode 100644
+--- /dev/null
++++ b/src/components/LoadingSpinner.js
+@@ -0,0 +1,12 @@
++import React from 'react';
++import './LoadingSpinner.css';
++
++const LoadingSpinner = ({ size = 'medium', text = 'Loading...' }) => {
++  return (
++    <div className={`loading-container loading-${size}`}>
++      <div className="spinner"></div>
++      {text && <p className="loading-text">{text}</p>}
++    </div>
++  );
++};
++
++export default LoadingSpinner;
+
+diff --git a/src/components/LoadingSpinner.css b/src/components/LoadingSpinner.css
+new file mode 100644
+--- /dev/null
++++ b/src/components/LoadingSpinner.css
+@@ -0,0 +1,30 @@
++.loading-container {
++  display: flex;
++  flex-direction: column;
++  align-items: center;
++  justify-content: center;
++  padding: 2rem;
++}
++
++.loading-small .spinner {
++  width: 20px;
++  height: 20px;
++  border-width: 2px;
++}
++
++.loading-medium .spinner {
++  width: 40px;
++  height: 40px;
++  border-width: 4px;
++}
++
++.loading-large .spinner {
++  width: 60px;
++  height: 60px;
++  border-width: 6px;
++}
++
++.loading-text {
++  margin-top: 1rem;
++  color: var(--text-secondary);
++  font-size: 0.9rem;
++}
+
+diff --git a/src/components/Footer.js b/src/components/Footer.js
+new file mode 100644
+--- /dev/null
++++ b/src/components/Footer.js
+@@ -0,0 +1,44 @@
++import React from 'react';
++import './Footer.css';
++
++const Footer = () => {
++  const currentYear = new Date().getFullYear();
++  
++  return (
++    <footer className="footer">
++      <div className="footer-container">
++        <div className="footer-section">
++          <h3 className="footer-title">Agrolink</h3>
++          <p className="footer-description">
++            Connecting farmers with markets. Sustainable agriculture for a better tomorrow.
++          </p>
++        </div>
++        
++        <div className="footer-section">
++          <h4 className="footer-subtitle">Quick Links</h4>
++          <ul className="footer-links">
++            <li><a href="/about">About Us</a></li>
++            <li><a href="/contact">Contact</a></li>
++            <li><a href="/privacy">Privacy Policy</a></li>
++          </ul>
++        </div>
++        
++        <div className="footer-section">
++          <h4 className="footer-subtitle">Connect</h4>
++          <div className="social-links">
++            <a href="#" aria-label="Facebook">📘</a>
++            <a href="#" aria-label="Twitter">🐦</a>
++            <a href="#" aria-label="Instagram">📷</a>
++            <a href="#" aria-label="LinkedIn">💼</a>
++          </div>
++        </div>
++      </div>
++      
++      <div className="footer-bottom">
++        <p>&copy; {currentYear} Agrolink. All rights reserved.</p>
++      </div>
++    </footer>
++  );
++};
++
++export default Footer;
+
+diff --git a/src/components/Footer.css b/src/components/Footer.css
+new file mode 100644
+--- /dev/null
++++ b/src/components/Footer.css
+@@ -0,0 +1,65 @@
++.footer {
++  background-color: var(--surface-color);
++  border-top: 1px solid rgba(0,0,0,0.1);
++  margin-top: auto;
++}
++
++.footer-container {
++  max-width: 1200px;
++  margin: 0 auto;
++  padding: 3rem 2rem 2rem;
++  display: grid;
++  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
++  gap: 2rem;
++}
++
++.footer-title {
++  color: var(--primary-color);
++  font-size: 1.5rem;
++  margin-bottom: 1rem;
++}
++
++.footer-description {
++  color: var(--text-secondary);
++  line-height: 1.6;
++}
++
++.footer-subtitle {
++  color: var(--text-primary);
++  font-size: 1.1rem;
++  margin-bottom: 1rem;
++}
++
++.footer-links {
++  list-style: none;
++}
++
++.footer-links li {
++  margin-bottom: 0.5rem;
++}
++
++.footer-links a {
++  color: var(--text-secondary);
++  text-decoration: none;
++  transition: var(--transition);
++}
++
++.footer-links a:hover {
++  color: var(--primary-color);
++}
++
++.social-links {
++  display: flex;
++  gap: 1rem;
++  font-size: 1.5rem;
++}
++
++.social-links a {
++  transition: var(--transition);
++}
++
++.social-links a:hover {
++  transform: translateY(-3px);
++}
++
++.footer-bottom {
++  text-align: center;
++  padding: 1.5rem;
++  border-top: 1px solid rgba(0,0,0,0.1);
++  color: var(--text-secondary);
++  font-size: 0.9rem;
++}
++
++@media (max-width: 768px) {
++  .footer-container {
++    grid-template-columns: 1fr;
++    text-align: center;
++  }
++  
++  .social-links {
++    justify-content: center;
++  }
++}
+
+diff --git a/src/context/ThemeContext.js b/src/context/ThemeContext.js
+new file mode 100644
+--- /dev/null
++++ b/src/context/ThemeContext.js
+@@ -0,0 +1,26 @@
++import React, { createContext, useState, useContext, useEffect } from 'react';
++
++const ThemeContext = createContext();
++
++export const ThemeProvider = ({ children }) => {
++  const [darkMode, setDarkMode] = useState(false);
++
++  useEffect(() => {
++    if (darkMode) {
++      document.documentElement.classList.add('dark');
++    } else {
++      document.documentElement.classList.remove('dark');
++    }
++  }, [darkMode]);
++
++  const toggleTheme = () => setDarkMode(!darkMode);
++
++  return (
++    <ThemeContext.Provider value={{ darkMode, toggleTheme }}>
++      {children}
++    </ThemeContext.Provider>
++  );
++};
++
++export const useTheme = () => {
++  const context = useContext(ThemeContext);
++  if (!context) throw new Error('useTheme must be used within ThemeProvider');
++  return context;
++};
+
+diff --git a/src/pages/Home.js b/src/pages/Home.js
+new file mode 100644
+--- /dev/null
++++ b/src/pages/Home.js
+@@ -0,0 +1,45 @@
++import React from 'react';
++import { Link } from 'react-router-dom';
++import './Home.css';
++
++const Home = () => {
++  return (
++    <div className="home">
++      <section className="hero">
++        <div className="hero-content">
++          <h1 className="hero-title">
++            Welcome to <span className="highlight">Agrolink</span>
++          </h1>
++          <p className="hero-subtitle">
++            Bridging the gap between farmers and consumers. 
++            Fresh produce, fair prices, sustainable future.
++          </p>
++          <div className="hero-buttons">
++            <Link to="/products" className="btn btn-primary">
++              Explore Products
++            </Link>
++            <Link to="/dashboard" className="btn btn-secondary">
++              View Dashboard
++            </Link>
++          </div>
++        </div>
++        <div className="hero-image">
++          <div className="placeholder-image">🌾</div>
++        </div>
++      </section>
++
++      <section className="features">
++        <div className="feature-card card">
++          <h3>🚜 Direct from Farmers</h3>
++          <p>Connect directly with local farmers and get fresh produce.</p>
++        </div>
++        <div className="feature-card card">
++          <h3>💰 Fair Pricing</h3>
++          <p>Eliminate middlemen and ensure fair prices for everyone.</p>
++        </div>
++        <div className="feature-card card">
++          <h3>🌱 Sustainable</h3>
++          <p>Support sustainable farming practices and local agriculture.</p>
++        </div>
++      </section>
++    </div>
++  );
++};
++
++export default Home;
+
+diff --git a/src/pages/Home.css b/src/pages/Home.css
+new file mode 100644
+--- /dev/null
++++ b/src/pages/Home.css
+@@ -0,0 +1,82 @@
++.home {
++  animation: fadeIn 0.5s ease-in;
++}
++
++@keyframes fadeIn {
++  from { opacity: 0; transform: translateY(20px); }
++  to { opacity: 1; transform: translateY(0); }
++}
++
++.hero {
++  display: grid;
++  grid-template-columns: 1fr 1fr;
++  gap: 4rem;
++  align-items: center;
++  min-height: 60vh;
++  padding: 2rem 0;
++}
++
++.hero-title {
++  font-size: 3rem;
++  line-height: 1.2;
++  margin-bottom: 1.5rem;
++  color: var(--text-primary);
++}
++
++.highlight {
++  color: var(--primary-color);
++}
++
++.hero-subtitle {
++  font-size: 1.25rem;
++  color: var(--text-secondary);
++  margin-bottom: 2rem;
++  line-height: 1.6;
++}
++
++.hero-buttons {
++  display: flex;
++  gap: 1rem;
++  flex-wrap: wrap;
++}
++
++.hero-image {
++  display: flex;
++  justify-content: center;
++  align-items: center;
++}
++
++.placeholder-image {
++  width: 300px;
++  height: 300px;
++  background: linear-gradient(135deg, var(--primary-light), var(--primary-color));
++  border-radius: 50%;
++  display: flex;
++  align-items: center;
++  justify-content: center;
++  font-size: 8rem;
++  box-shadow: var(--shadow-lg);
++}
++
++.features {
++  display: grid;
++  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
++  gap: 2rem;
++  margin-top: 4rem;
++}
++
++.feature-card h3 {
++  color: var(--primary-color);
++  margin-bottom: 0.5rem;
++  font-size: 1.5rem;
++}
++
++.feature-card p {
++  color: var(--text-secondary);
++}
++
++@media (max-width: 768px) {
++  .hero {
++    grid-template-columns: 1fr;
++    text-align: center;
++  }
++  
++  .hero-title {
++    font-size: 2rem;
++  }
++  
++  .hero-buttons {
++    justify-content: center;
++  }
++  
++  .placeholder-image {
++    width: 200px;
++    height: 200px;
++    font-size: 5rem;
++  }
++}
+
+diff --git a/src/pages/Dashboard.js b/src/pages/Dashboard.js
+new file mode 100644
+--- /dev/null
++++ b/src/pages/Dashboard.js
+@@ -0,0 +1,50 @@
++import React, { useState, useEffect } from 'react';
++import LoadingSpinner from '../components/LoadingSpinner';
++import './Dashboard.css';
++
++const Dashboard = () => {
++  const [loading, setLoading] = useState(true);
++  const [stats, setStats] = useState(null);
++
++  useEffect(() => {
++    // Simulate data fetching
++    setTimeout(() => {
++      setStats({
++        totalProducts: 156,
++        activeOrders: 23,
++        revenue: '$12,450',
++        farmers: 45
++      });
++      setLoading(false);
++    }, 1000);
++  }, []);
++
++  if (loading) {
++    return <LoadingSpinner text="Loading dashboard..." />;
++  }
++
++  return (
++    <div className="dashboard">
++      <h1 className="dashboard-title">Dashboard</h1>
++      
++      <div className="stats-grid">
++        <div className="stat-card card">
++          <h3>Total Products</h3>
++          <p className="stat-value">{stats.totalProducts}</p>
++        </div>
++        <div className="stat-card card">
++          <h3>Active Orders</h3>
++          <p className="stat-value">{stats.activeOrders}</p>
++        </div>
++        <div className="stat-card card">
++          <h3>Revenue</h3>
++          <p className="stat-value">{stats.revenue}</p>
++        </div>
++        <div className="stat-card card">
++          <h3>Partner Farmers</h3>
++          <p className="stat-value">{stats.farmers}</p>
++        </div>
++      </div>
++    </div>
++  );
++};
++
++export default Dashboard;
+
+diff --git a/src/pages/Dashboard.css b/src/pages/Dashboard.css
+new file mode 100644
+--- /dev/null
++++ b/src/pages/Dashboard.css
+@@ -0,0 +1,35 @@
++.dashboard {
++  animation: fadeIn 0.5s ease-in;
++}
++
++.dashboard-title {
++  margin-bottom: 2rem;
++  color: var(--text-primary);
++}
++
++.stats-grid {
++  display: grid;
++  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
++  gap: 1.5rem;
++}
++
++.stat-card {
++  text-align: center;
++  padding: 2rem;
++}
++
++.stat-card h3 {
++  color: var(--text-secondary);
++  font-size: 0.9rem;
++  text-transform: uppercase;
++  letter-spacing: 1px;
++  margin-bottom: 0.5rem;
++}
++
++.stat-value {
++  font-size: 2.5rem;
++  font-weight: bold;
++  color: var(--primary-color);
++  margin: 0;
++}
+
+diff --git a/src/pages/Products.js b/src/pages/Products.js
+new file mode 100644
+--- /dev/null
++++ b/src/pages/Products.js
+@@ -0,0 +1,56 @@
++import React, { useState, useEffect } from 'react';
++import LoadingSpinner from '../components/LoadingSpinner';
++import './Products.css';
++
++const Products = () => {
++  const [products, setProducts] = useState([]);
++  const [loading, setLoading] = useState(true);
++
++  useEffect(() => {
++    // Simulate API call
++    setTimeout(() => {
++      setProducts([
++        { id: 1, name: 'Organic Tomatoes', price: '$3.99/kg', farmer: 'John Doe', image: '🍅' },
++        { id: 2, name: 'Fresh Wheat', price: '$2.49/kg', farmer: 'Jane Smith', image: '🌾' },
++        { id: 3, name: 'Organic Carrots', price: '$1.99/kg', farmer: 'Mike Johnson', image: '🥕' },
++        { id: 4, name: 'Fresh Corn', price: '$1.49/ear', farmer: 'Sarah Williams', image: '🌽' },
++        { id: 5, name: 'Organic Apples', price: '$4.99/kg', farmer: 'Tom Brown', image: '🍎' },
++        { id: 6, name: 'Fresh Potatoes', price: '$2.99/kg', farmer: 'Emily Davis', image: '🥔' },
++      ]);
++      setLoading(false);
++    }, 800);
++  }, []);
++
++  if (loading) {
++    return <LoadingSpinner text="Loading products..." />;
++  }
++
++  return (
++    <div className="products">
++      <div className="products-header">
++        <h1>Our Products</h1>
++        <div className="search-bar">
++          <input 
++            type="text" 
++            placeholder="Search products..." 
++            className="search-input"
++          />
++        </div>
++      </div>
++
++      <div className="products-grid">
++        {products.map((product) => (
++          <div key={product.id} className="product-card card">
++            <div className="product-image">{product.image}</div>
++            <div className="product-info">
++              <h3>{product.name}</h3>
++              <p className="product-farmer">by {product.farmer}</p>
++              <p className="product-price">{product.price}</p>
++              <button className="btn btn-primary product-btn">
++                Add to Cart
++              </button>
++            </div>
++          </div>
++        ))}
++      </div>
++    </div>
++  );
++};
++
++export default Products;
+
+diff --git a/src/pages/Products.css b/src/pages/Products.css
+new file mode 100644
+--- /dev/null
++++ b/src/pages/Products.css
+@@ -0,0 +1,68 @@
++.products {
++  animation: fadeIn 0.5s ease-in;
++}
++
++.products-header {
++  display: flex;
++  justify-content: space-between;
++  align-items: center;
++  margin-bottom: 2rem;
++  flex-wrap: wrap;
++  gap: 1rem;
++}
++
++.search-input {
++  padding: 0.75rem 1rem;
++  border: 2px solid var(--background-color);
++  border-radius: var(--border-radius);
++  font-size: 1rem;
++  width: 300px;
++  transition: var(--transition);
++}
++
++.search-input:focus {
++  outline: none;
++  border-color: var(--primary-color);
++}
++
++.products-grid {
++  display: grid;
++  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
++  gap: 2rem;
++}
++
++.product-card {
++  overflow: hidden;
++  display: flex;
++  flex-direction: column;
++}
++
++.product-image {
++  font-size: 4rem;
++  text-align: center;
++  padding: 2rem;
++  background: linear-gradient(135deg, var(--background-color), white);
++  border-radius: var(--border-radius) var(--border-radius) 0 0;
++}
++
++.product-info {
++  padding: 1.5rem;
++  flex: 1;
++  display: flex;
++  flex-direction: column;
++}
++
++.product-farmer {
++  color: var(--text-secondary);
++  font-size: 0.9rem;
++  margin: 0.5rem 0;
++}
++
++.product-price {
++  font-size: 1.25rem;
++  font-weight: bold;
++  color: var(--primary-color);
++  margin-bottom: 1rem;
++}
++
++.product-btn {
++  margin-top: auto;
++  width: 100%;
++}
++
++@media (max-width: 768px) {
++  .search-input {
++    width: 100%;
++  }
++  
++  .products-header {
++    flex-direction: column;
++    align-items: stretch;
++  }
++}
