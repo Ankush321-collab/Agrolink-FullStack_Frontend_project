@@ -1,0 +1,223 @@
+--- a/package.json
++++ b/package.json
+@@ -1,25 +1,44 @@
+ {
+   "name": "agrolink",
+   "private": true,
+-  "version": "0.0.0",
++  "version": "1.0.0",
+   "type": "module",
+   "scripts": {
+     "dev": "vite",
+     "build": "vite build",
+-    "lint": "eslint .",
++    "lint": "eslint . --fix",
++    "format": "prettier --write .",
++    "format:check": "prettier --check .",
+     "preview": "vite preview",
+-    "server": "json-server --watch db.json --port 3001"
++    "server": "json-server --watch db.json --port 3001",
++    "test": "vitest",
++    "test:ui": "vitest --ui",
++    "prepare": "husky"
+   },
+   "dependencies": {
+-    "@tailwindcss/postcss": "^4.1.17",
+     "axios": "^1.13.2",
++    "@tanstack/react-query": "^5.62.0",
++    "@tanstack/react-query-devtools": "^5.62.0",
++    "zustand": "^5.0.2",
++    "react-hook-form": "^7.54.0",
++    "@hookform/resolvers": "^3.9.1",
++    "zod": "^3.23.8",
++    "clsx": "^2.1.1",
++    "tailwind-merge": "^2.5.5",
+     "json-server": "^1.0.0-beta.3",
+-    "react": "^19.2.0",
+-    "react-dom": "^19.2.0",
++    "react": "^19.0.0",
++    "react-dom": "^19.0.0",
+     "react-icons": "^5.5.0",
+-    "react-router-dom": "^7.9.6",
++    "react-router-dom": "^7.0.0",
+     "react-toastify": "^11.0.5"
+   },
+   "devDependencies": {
++    "@tailwindcss/vite": "^4.0.0",
+     "@eslint/js": "^9.39.1",
+-    "@types/react": "^19.2.5",
+-    "@types/react-dom": "^19.2.3",
++    "@types/react": "^19.0.0",
++    "@types/react-dom": "^19.0.0",
+     "@vitejs/plugin-react": "^5.1.1",
+-    "autoprefixer": "^10.4.22",
++    "@vitest/ui": "^2.1.8",
+     "eslint": "^9.39.1",
+-    "eslint-plugin-react-hooks": "^7.0.1",
++    "eslint-config-prettier": "^9.1.0",
++    "eslint-plugin-react": "^7.37.2",
++    "eslint-plugin-react-hooks": "^5.1.0",
+     "eslint-plugin-react-refresh": "^0.4.24",
++    "eslint-plugin-import": "^2.31.0",
+     "globals": "^16.5.0",
+-    "postcss": "^8.5.6",
+-    "tailwindcss": "^3.4.16",
+-    "vite": "^7.2.4"
++    "husky": "^9.1.7",
++    "lint-staged": "^15.2.11",
++    "prettier": "^3.4.2",
++    "prettier-plugin-tailwindcss": "^0.6.9",
++    "typescript": "^5.7.2",
++    "vite": "^6.0.0",
++    "vitest": "^2.1.8"
+   }
+ }
+--- /dev/null
++++ b/.husky/pre-commit
+@@ -0,0 +1 @@
++lint-staged
+--- /dev/null
++++ b/.lintstagedrc.json
+@@ -0,0 +1,4 @@
++{
++  "*.{js,jsx,ts,tsx}": ["eslint --fix", "prettier --write"],
++  "*.{json,css,md}": ["prettier --write"]
++}
+--- /dev/null
++++ b/prettier.config.js
+@@ -0,0 +1,11 @@
++/** @type {import('prettier').Config} */
++export default {
++  semi: true,
++  singleQuote: true,
++  tabWidth: 2,
++  trailingComma: 'es5',
++  printWidth: 100,
++  plugins: ['prettier-plugin-tailwindcss'],
++  tailwindFunctions: ['clsx', 'cn', 'twMerge'],
++};
+--- /dev/null
++++ b/eslint.config.js
+@@ -0,0 +1,42 @@
++import js from '@eslint/js';
++import globals from 'globals';
++import react from 'eslint-plugin-react';
++import reactHooks from 'eslint-plugin-react-hooks';
++import reactRefresh from 'eslint-plugin-react-refresh';
++import importPlugin from 'eslint-plugin-import';
++
++export default [
++  { ignores: ['dist', 'node_modules'] },
++  {
++    files: ['**/*.{js,jsx}'],
++    languageOptions: {
++      ecmaVersion: 2024,
++      globals: {
++        ...globals.browser,
++        ...globals.es2021,
++      },
++      parserOptions: {
++        ecmaFeatures: { jsx: true },
++      },
++    },
++    settings: { react: { version: 'detect' } },
++    plugins: {
++      react,
++      'react-hooks': reactHooks,
++      'react-refresh': reactRefresh,
++      import: importPlugin,
++    },
++    rules: {
++      ...js.configs.recommended.rules,
++      ...react.configs.recommended.rules,
++      ...react.configs['jsx-runtime'].rules,
++      ...reactHooks.configs.recommended.rules,
++      'react-refresh/only-export-components': ['warn', { allowConstantExport: true }],
++      'import/order': ['error', { 'newlines-between': 'always' }],
++      'no-unused-vars': ['error', { argsIgnorePattern: '^_', varsIgnorePattern: '^_' }],
++    },
++  },
++];
+--- /dev/null
++++ b/vite.config.js
+@@ -0,0 +1,18 @@
++import { defineConfig } from 'vite';
++import react from '@vitejs/plugin-react';
++import tailwindcss from '@tailwindcss/vite';
++import path from 'path';
++
++export default defineConfig({
++  plugins: [react(), tailwindcss()],
++  resolve: {
++    alias: {
++      '@': path.resolve(__dirname, './src'),
++      '@components': path.resolve(__dirname, './src/components'),
++      '@hooks': path.resolve(__dirname, './src/hooks'),
++      '@utils': path.resolve(__dirname, './src/utils'),
++      '@assets': path.resolve(__dirname, './src/assets'),
++    },
++  },
++});
+--- /dev/null
++++ b/tsconfig.json
+@@ -0,0 +1,26 @@
++{
++  "compilerOptions": {
++    "target": "ES2022",
++    "lib": ["ES2022", "DOM", "DOM.Iterable"],
++    "module": "ESNext",
++    "skipLibCheck": true,
++    "moduleResolution": "bundler",
++    "allowImportingTsExtensions": true,
++    "resolveJsonModule": true,
++    "isolatedModules": true,
++    "noEmit": true,
++    "jsx": "react-jsx",
++    "strict": true,
++    "noUnusedLocals": true,
++    "noUnusedParameters": true,
++    "noFallthroughCasesInSwitch": true,
++    "baseUrl": ".",
++    "paths": {
++      "@/*": ["./src/*"],
++      "@components/*": ["./src/components/*"],
++      "@hooks/*": ["./src/hooks/*"],
++      "@utils/*": ["./src/utils/*"]
++    }
++  },
++  "include": ["src"],
++  "references": [{ "path": "./tsconfig.node.json" }]
++}
+--- /dev/null
++++ b/tsconfig.node.json
+@@ -0,0 +1,11 @@
++{
++  "compilerOptions": {
++    "composite": true,
++    "skipLibCheck": true,
++    "module": "ESNext",
++    "moduleResolution": "bundler",
++    "allowSyntheticDefaultImports": true,
++    "strict": true
++  },
++  "include": ["vite.config.js"]
++}
+--- /dev/null
++++ b/src/lib/utils.js
+@@ -0,0 +1,7 @@
++import { clsx } from 'clsx';
++import { twMerge } from 'tailwind-merge';
++
++/** Merge Tailwind classes with proper precedence */
++export function cn(...inputs) {
++  return twMerge(clsx(inputs));
++}
+--- /dev/null
++++ b/src/styles/index.css
+@@ -0,0 +1,4 @@
++@import "tailwindcss";
++
++@theme {
++  /* Custom theme variables can be added here */
++}
+\ No newline at end of file
