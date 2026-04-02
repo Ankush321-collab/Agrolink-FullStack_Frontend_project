@@ -1,3 +1,66 @@
-/* AgroLink App Styles */
-/* Most styling is handled by Tailwind CSS */
+ /* AgroLink App Styles */
+ /* Most styling is handled by Tailwind CSS */
 
+/* Custom Layout Color Utilities */
+.bg-gradient-agriculture {
+  background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 50%, #fef3c7 100%);
+}
+
+.dark .bg-gradient-agriculture {
+  background: linear-gradient(135deg, #052e16 0%, #14532d 50%, #1c1917 100%);
+}
+
+.bg-gradient-leaf {
+  background: linear-gradient(135deg, #22c55e 0%, #16a34a 50%, #15803d 100%);
+}
+
+.bg-glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.dark .bg-glass {
+  background: rgba(17, 24, 39, 0.7);
+}
+
+.text-gradient-primary {
+  background: linear-gradient(135deg, #16a34a 0%, #22c55e 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.border-gradient {
+  border: 2px solid transparent;
+  background: linear-gradient(white, white) padding-box,
+              linear-gradient(135deg, #22c55e, #f59e0b) border-box;
+}
+
+.dark .border-gradient {
+  background: linear-gradient(#111827, #111827) padding-box,
+              linear-gradient(135deg, #22c55e, #f59e0b) border-box;
+}
+
+/* Card hover effects with improved colors */
+.card-hover {
+  transition: all 0.3s ease;
+  border: 1px solid rgba(34, 197, 94, 0.1);
+}
+
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 25px -5px rgba(34, 197, 94, 0.1), 
+              0 10px 10px -5px rgba(34, 197, 94, 0.04);
+  border-color: rgba(34, 197, 94, 0.3);
+}
+
+.dark .card-hover {
+  border-color: rgba(34, 197, 94, 0.2);
+}
+
+.dark .card-hover:hover {
+  border-color: rgba(34, 197, 94, 0.4);
+  box-shadow: 0 20px 25px -5px rgba(34, 197, 94, 0.2), 
+              0 10px 10px -5px rgba(34, 197, 94, 0.1);
+}
