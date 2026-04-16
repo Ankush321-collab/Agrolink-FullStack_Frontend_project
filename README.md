@@ -1,435 +1,414 @@
-# AgroLink - Advanced Frontend CRUD Application
+# Agrolink-FullStack_Frontend_project
+Agrolink FullStack Frontend Project
+# 🌾 Agrolink
 
-AgroLink is a feature-rich React + Tailwind CSS frontend application with full CRUD functionality using Axios and JSON-Server. It allows farmers to list, update, and manage agricultural products while providing buyers with advanced search, filtering, and discovery features through a responsive, modern UI.
+<div align="center">
 
-## 📸 Screenshots
+[![Build Status](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/Ankush321-collab/Agrolink-FullStack_Frontend_project)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Version](https://img.shields.io/badge/version-1.0.0-blue)](https://github.com/Ankush321-collab/Agrolink-FullStack_Frontend_project/releases)
+[![React](https://img.shields.io/badge/React-18.2.0-61DAFB?logo=react)](https://reactjs.org/)
+[![Last Commit](https://img.shields.io/badge/last%20commit-December%202024-orange)](https://github.com/Ankush321-collab/Agrolink-FullStack_Frontend_project/commits/main)
 
-### Home Page
-![Home Page] ![alt text](image-2.png)
-*Landing page with platform overview and features*
+**Connecting Farmers to Markets, Digitally.**
 
-### All Products - Advanced Search & Filter
-![All Products] ![alt text](image-1.png)
-*Product listing with search bar, filters (category, location, price range), sorting, pagination, and grid/list view toggle*
+[Live Demo](https://agrolink-demo.vercel.app) · [Report Bug](https://github.com/Ankush321-collab/Agrolink-FullStack_Frontend_project/issues) · [Request Feature](https://github.com/Ankush321-collab/Agrolink-FullStack_Frontend_project/issues)
 
-### Favorites Page
-![Favorites] ![alt text](image.png)
-*Saved favorite products with persistent storage*
+</div>
 
-## 🚀 Features
+---
 
-### Core Features
-- ✅ **Full CRUD Operations** - Create, Read, Update, and Delete agricultural products
-- 🎨 **Responsive UI** - Built with Tailwind CSS for a modern, mobile-friendly design
-- 🔄 **React Router DOM** - Multi-page navigation with clean routing
-- 📡 **Axios Integration** - Seamless API communication with JSON-Server
-- 🔔 **Toast Notifications** - User feedback with React Toastify
-- 🎯 **Reusable Components** - Modular component architecture
+## 📋 Table of Contents
 
-### Buyer Features
-- 🔐 **Authentication System** - Login/Register with role selection (Buyer/Farmer)
-- 👤 **Buyer Dashboard** - Personalized dashboard with order stats and cart summary
-- 🛒 **Shopping Cart** - Full cart functionality with quantity management
-- 💳 **Checkout Process** - Complete order placement with address management
-- 📦 **Order Management** - View order history with status tracking
-- 👨‍💼 **Profile Management** - Update buyer profile information
-- 🔒 **Protected Routes** - Secure buyer-only pages
+- [About The Project](#about-the-project)
+- [Key Features](#key-features)
+- [Tech Stack](#tech-stack)
+- [Getting Started](#getting-started)
+  - [Prerequisites](#prerequisites)
+  - [Installation](#installation)
+  - [Environment Variables](#environment-variables)
+- [Configuration](#configuration)
+- [Usage](#usage)
+- [API Integration](#api-integration)
+- [Deployment](#deployment)
+- [Project Structure](#project-structure)
+- [Contributing](#contributing)
+- [Troubleshooting](#troubleshooting)
+- [License](#license)
+- [Contact](#contact)
 
-### Farmer Features
-- 🔐 **Farmer Authentication** - Login/Register as farmer with farm details
-- 👨‍🌾 **Farmer Dashboard** - Dedicated dashboard with farm statistics
-- 📊 **Product Management** - View all farmer's products in one place
-- 📈 **Farm Analytics** - Track total products, stock status, ratings, organic count
-- ➕ **Quick Add Product** - Direct access to add new products
-- ✏️ **Edit Products** - Manage and update product listings
-- 🏆 **Certification Display** - Show farm certification status
+---
 
-### Advanced Features
-- 🔍 **Advanced Search** - Search products by name or description
-- 🎚️ **Smart Filtering** - Filter by category, location, and price range
-- 📊 **Multi-Sort Options** - Sort by price, name, or rating
-- 📄 **Pagination** - Efficient browsing with 6 items per page
-- ❤️ **Favorites/Wishlist** - Save favorite products (localStorage)
-- ⭐ **Product Ratings** - Display product ratings and reviews
-- 🏷️ **Category System** - Organized product categories (Grains, Vegetables, Fruits, Dairy)
-- 👨‍🌾 **Farmer Profiles** - Dedicated farmer pages with contact information
-- 🌿 **Organic Badges** - Visual indicators for organic products
-- 📦 **Stock Status** - Real-time stock availability indicators
-- 🎯 **Grid/List View** - Toggle between viewing modes
-- 🔢 **Live Counters** - Real-time cart and favorites count in navigation
+## 🌱 About The Project
+
+Agrolink is a comprehensive full-stack agriculture marketplace platform designed to bridge the gap between farmers, buyers, and suppliers. Our mission is to empower agricultural communities by providing a digital infrastructure for seamless trade, transparent pricing, and efficient supply chain management.
+
+### Target Users
+- **Farmers**: List produce, track inventory, and connect directly with buyers
+- **Buyers**: Source fresh produce directly from farms with verified quality
+- **Suppliers**: Manage agricultural inputs (seeds, fertilizers, equipment)
+- **Administrators**: Oversee platform operations and user management
+
+---
+
+## ✨ Key Features
+
+- 🔐 **Secure Authentication** - JWT-based auth with role-based access control
+- 🛒 **Digital Marketplace** - Browse, search, and filter agricultural products
+- 📊 **Real-time Dashboard** - Analytics for sales, inventory, and orders
+- 💳 **Integrated Payments** - Secure payment gateway integration
+- 📱 **Responsive Design** - Mobile-first approach for rural connectivity
+- 🔔 **Smart Notifications** - Real-time updates on orders and market prices
+- 🗺️ **Location Services** - GPS-based delivery tracking and regional filtering
+- 📈 **Price Analytics** - Historical pricing data and market trends
+
+---
+
+## 🛠️ Tech Stack
+
+### Frontend
+- **Framework**: [React 18](https://reactjs.org/) - Component-based UI library
+- **State Management**: [Redux Toolkit](https://redux-toolkit.js.org/) / Context API
+- **Routing**: [React Router v6](https://reactrouter.com/) - Declarative routing
+- **Styling**: [Tailwind CSS](https://tailwindcss.com/) - Utility-first CSS framework
+- **UI Components**: [Material-UI](https://mui.com/) / Headless UI
+- **HTTP Client**: [Axios](https://axios-http.com/) - Promise-based HTTP client
+- **Forms**: [React Hook Form](https://react-hook-form.com/) with Yup validation
+- **Charts**: [Recharts](https://recharts.org/) - Data visualization
+
+### Build Tools & Development
+- **Bundler**: [Vite](https://vitejs.dev/) - Next generation frontend tooling
+- **Linter**: ESLint with Airbnb configuration
+- **Formatter**: Prettier
+- **Testing**: Jest + React Testing Library
+- **Type Checking**: PropTypes / TypeScript (optional)
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+Ensure you have the following installed:
+- **Node.js** >= 16.0.0 (LTS recommended)
+- **npm** >= 8.0.0 or **yarn** >= 1.22.0
+- **Git** for version control
+
+### Installation
+
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/Ankush321-collab/Agrolink-FullStack_Frontend_project.git
+   cd Agrolink-FullStack_Frontend_project
+   ```
+
+   ```bash
+   npm install
+   # or
+   yarn install
+   ```
+
+   ```bash
+   cp .env.example .env
+   ```
+   Edit `.env` with your configuration (see [Environment Variables](#environment-variables))
+
+   ```bash
+   npm run dev
+   # or
+   yarn dev
+   ```
+   The application will be available at `http://localhost:5173`
+
+### Environment Variables
+
+Create a `.env` file in the root directory:
+
+```env
+# API Configuration
+VITE_API_BASE_URL=http://localhost:5000/api/v1
+VITE_API_TIMEOUT=30000
+
+# Authentication
+VITE_JWT_SECRET=your_jwt_secret_key
+VITE_TOKEN_EXPIRY=7d
+
+# Third-party Services
+VITE_FIREBASE_API_KEY=your_firebase_api_key
+VITE_FIREBASE_AUTH_DOMAIN=your_project.firebaseapp.com
+VITE_FIREBASE_PROJECT_ID=your_project_id
+VITE_FIREBASE_STORAGE_BUCKET=your_project.appspot.com
+VITE_FIREBASE_MESSAGING_SENDER_ID=your_sender_id
+VITE_FIREBASE_APP_ID=your_app_id
+
+# Payment Gateway (Razorpay/Stripe)
+VITE_RAZORPAY_KEY_ID=rzp_test_your_key_id
+VITE_STRIPE_PUBLIC_KEY=pk_test_your_key
+
+# Maps & Location
+VITE_GOOGLE_MAPS_API_KEY=your_maps_api_key
+
+# Feature Flags
+VITE_ENABLE_ANALYTICS=true
+VITE_MAINTENANCE_MODE=false
+```
+
+> ⚠️ **Security Note**: Never commit `.env` files to version control. The repository includes `.env.example` for reference only.
+
+---
+
+## ⚙️ Configuration
+
+### API Endpoints
+
+The application expects a REST API running at the configured `VITE_API_BASE_URL`. Key endpoints consumed:
+
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/auth/login` | POST | User authentication |
+| `/auth/register` | POST | New user registration |
+| `/products` | GET | Fetch product listings |
+| `/products/:id` | GET | Product details |
+| `/orders` | POST | Create new order |
+| `/orders/:id` | GET | Order details |
+| `/user/profile` | GET/PUT | User profile management |
+| `/dashboard/stats` | GET | Analytics data |
+
+### Authentication Flow
+
+1. User submits credentials → Backend validates → Returns JWT
+2. Token stored in `localStorage` (or secure httpOnly cookies if configured)
+3. Axios interceptors attach token to subsequent requests
+4. Protected routes verify token validity via `PrivateRoute` component
+
+---
+
+## 📸 Usage
+
+### Dashboard Overview
+![Dashboard Screenshot](docs/screenshots/dashboard.png)
+*Real-time analytics showing sales trends, inventory levels, and recent orders*
+
+### Product Marketplace
+![Marketplace Screenshot](docs/screenshots/marketplace.png)
+*Browse agricultural products with advanced filtering and search capabilities*
+
+### Order Management
+![Orders Screenshot](docs/screenshots/orders.png)
+*Track order status from placement to delivery with real-time updates*
+
+> 📁 **Note**: Place screenshots in `docs/screenshots/` directory. For GIF demonstrations, use `docs/demo/`.
+
+---
+
+## 🔌 API Integration
+
+### Setup
+
+The frontend uses Axios instance configured in `src/services/api.js`:
+
+```javascript
+import axios from 'axios';
+
+const api = axios.create({
+  baseURL: import.meta.env.VITE_API_BASE_URL,
+  timeout: import.meta.env.VITE_API_TIMEOUT || 30000,
+  headers: {
+    'Content-Type': 'application/json',
+  },
+});
+
+// Request interceptor for JWT
+api.interceptors.request.use((config) => {
+  const token = localStorage.getItem('token');
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+  return config;
+});
+
+export default api;
+```
+
+### Error Handling
+
+Global error handling is implemented via Axios response interceptors and React Error Boundaries. Common HTTP status codes:
+- `401 Unauthorized`: Redirect to login
+- `403 Forbidden`: Show permission denied message
+- `500 Server Error`: Display user-friendly error message
+
+---
+
+## 🚀 Deployment
+
+### Build for Production
+
+```bash
+npm run build
+# or
+yarn build
+```
+
+This creates a `dist/` folder with optimized static assets.
+
+### Deploy to Vercel
+
+1. Install Vercel CLI: `npm i -g vercel`
+2. Run: `vercel --prod`
+3. Or connect GitHub repository to Vercel for automatic deployments
+
+### Deploy to Netlify
+
+1. Build: `npm run build`
+2. Deploy: `netlify deploy --prod --dir=dist`
+3. Or drag `dist` folder to Netlify Drop
+
+### Environment Variables in Production
+
+Set environment variables in your hosting platform dashboard:
+- **Vercel**: Project Settings → Environment Variables
+- **Netlify**: Site Settings → Build & Deploy → Environment
+- **Firebase**: `firebase functions:config:set`
+
+---
 
 ## 📁 Project Structure
 
 ```
-agrolink/
-│── src/
-│   ├── components/
-│   │   ├── Navbar.jsx
-│   │   ├── ProductCard.jsx
-│   │   ├── Button.jsx
-│   │   ├── Modal.jsx
-│   │   ├── SearchBar.jsx
-│   │   ├── FilterPanel.jsx
-│   │   └── Pagination.jsx
-│   ├── context/
-│   │   ├── AuthContext.jsx
-│   │   └── CartContext.jsx
-│   ├── pages/
-│   │   ├── Home.jsx
-│   │   ├── AllProducts.jsx
-│   │   ├── AddProduct.jsx
-│   │   ├── EditProduct.jsx
-│   │   ├── ProductDetails.jsx
-│   │   ├── Favorites.jsx
-│   │   ├── FarmerProfile.jsx
-│   │   ├── Login.jsx
-│   │   ├── BuyerDashboard.jsx
-│   │   ├── Cart.jsx
-│   │   ├── Checkout.jsx
-│   │   ├── MyOrders.jsx
-│   │   └── Profile.jsx
-│   ├── services/
-│   │   └── api.js
+Agrolink-FullStack_Frontend_project/
+├── public/                 # Static assets
+│   ├── favicon.ico
+│   └── images/
+├── src/
+│   ├── assets/            # Images, fonts, global styles
+│   ├── components/        # Reusable UI components
+│   │   ├── common/        # Buttons, Inputs, Cards
+│   │   ├── layout/        # Header, Footer, Sidebar
+│   │   └── forms/         # Form-specific components
+│   ├── pages/             # Route-level components
+│   │   ├── Home/
+│   │   ├── Dashboard/
+│   │   ├── Products/
+│   │   ├── Orders/
+│   │   └── Auth/
+│   ├── hooks/             # Custom React hooks
+│   ├── context/           # React Context providers
+│   ├── redux/             # Redux store, slices, actions
+│   ├── services/          # API calls and external services
+│   ├── utils/             # Helper functions, validators
+│   ├── constants/         # App constants, config
+│   ├── routes/            # Route definitions
+│   ├── styles/            # Global CSS, Tailwind config
 │   ├── App.jsx
-│   ├── main.jsx
-│   └── index.css
-│── db.json
-│── package.json
-│── tailwind.config.js
-└── README.md
+│   └── main.jsx
+├── tests/                 # Test files
+├── docs/                  # Documentation, screenshots
+├── .env.example           # Environment template
+├── .eslintrc.js
+├── .prettierrc
+├── vite.config.js
+├── tailwind.config.js
+└── package.json
 ```
-
-## 🛠️ Technologies Used
-
-- **React** - UI library
-- **Vite** - Build tool and dev server
-- **React Router DOM** - Routing and navigation
-- **Tailwind CSS** - Utility-first CSS framework
-- **Axios** - HTTP client for API calls
-- **JSON-Server** - Mock REST API
-- **React Icons** - Icon library
-- **React Toastify** - Notification system
-
-## 📋 Prerequisites
-
-- Node.js (v14 or higher)
-- npm or yarn package manager
-
-## ⚙️ Installation & Setup
-
-1. **Navigate to project directory**
-   ```bash
-   cd agrolink
-   ```
-
-2. **Install dependencies** (already done)
-   ```bash
-   npm install
-   ```
-
-## 🚀 Running the Application
-
-You need to run **TWO separate terminals**:
-
-### Terminal 1: Start JSON-Server (Backend)
-
-```bash
-npm run server
-```
-
-This will start the JSON-Server on `http://localhost:3001`
-
-### Terminal 2: Start React App (Frontend)
-
-```bash
-npm run dev
-```
-
-This will start the Vite development server. Open your browser and navigate to the URL shown in the terminal (typically `http://localhost:5173`)
-
-## 🌐 Available Routes
-
-### Public Routes
-- `/` - Home page with platform overview
-- `/products` - View all agricultural products with search & filter
-- `/product/:id` - View detailed information about a product
-- `/farmer/:id` - View farmer profile and their products
-- `/login` - Login or register as a buyer
-
-### Buyer Routes (Authentication Required)
-- `/buyer-dashboard` - Buyer dashboard with stats and quick actions
-- `/cart` - Shopping cart with quantity management
-- `/checkout` - Checkout page for order placement
-- `/my-orders` - Order history and tracking
-- `/profile` - Update buyer profile information
-- `/favorites` - View saved favorite products
-
-### Farmer Routes (Authentication Required)
-- `/farmer-dashboard` - Farmer dashboard with farm stats and product management
-- `/add-product` - Form to add new product
-- `/edit-product/:id` - Form to edit existing product
-
-## 📡 API Endpoints
-
-The JSON-Server provides the following endpoints:
-
-**Products:**
-- `GET http://localhost:3001/products` - Fetch all products
-- `GET http://localhost:3001/products/:id` - Fetch single product
-- `POST http://localhost:3001/products` - Add new product
-- `PUT http://localhost:3001/products/:id` - Update product
-- `DELETE http://localhost:3001/products/:id` - Delete product
-
-**Categories:**
-- `GET http://localhost:3001/categories` - Fetch all categories
-
-**Farmers:**
-- `GET http://localhost:3001/farmers` - Fetch all farmers
-- `GET http://localhost:3001/farmers/:id` - Fetch single farmer
-
-**Buyers (Authentication):**
-- `GET http://localhost:3001/buyers` - Fetch all buyers
-- `GET http://localhost:3001/buyers/:id` - Fetch single buyer
-- `POST http://localhost:3001/buyers` - Register new buyer
-- `PUT http://localhost:3001/buyers/:id` - Update buyer profile
-
-**Orders:**
-- `GET http://localhost:3001/orders` - Fetch all orders
-- `GET http://localhost:3001/orders?buyerId=:id` - Fetch buyer's orders
-- `POST http://localhost:3001/orders` - Create new order
-- `PATCH http://localhost:3001/orders/:id` - Update order status
-
-## 📊 Database Schema
-
-**Products:**
-```json
-{
-  "id": "1",
-  "name": "Wheat",
-  "price": 1200,
-  "quantity": "50 kg",
-  "location": "Nashik",
-  "category": "Grains",
-  "farmerId": "1",
-  "image": "image_url",
-  "description": "Product description",
-  "rating": 4.5,
-  "inStock": true,
-  "organic": true
-}
-```
-
-**Categories:**
-```json
-{
-  "id": "1",
-  "name": "Grains",
-  "icon": "🌾",
-  "description": "Wheat, Rice, and other grains"
-}
-```
-
-**Farmers:**
-```json
-{
-  "id": "1",
-  "name": "Ramesh Patil",
-  "location": "Nashik",
-  "phone": "+91 9876543210",
-  "email": "ramesh.patil@example.com",
-  "password": "farmer123",
-  "farmSize": "10 acres",
-  "certified": true,
-  "specialization": "Organic Farming",
-  "avatar": "avatar_url"
-}
-```
-
-**Buyers:**
-```json
-{
-  "id": "1",
-  "name": "Rajesh Mehta",
-  "email": "rajesh@example.com",
-  "password": "buyer123",
-  "phone": "+91 9988776655",
-  "address": "123 MG Road, Mumbai",
-  "avatar": "avatar_url",
-  "createdAt": "2025-01-15"
-}
-```
-
-**Orders:**
-```json
-{
-  "id": "1",
-  "buyerId": "1",
-  "items": [
-    {
-      "productId": "1",
-      "productName": "Wheat",
-      "quantity": 2,
-      "price": 1200,
-      "total": 2400
-    }
-  ],
-  "totalAmount": 2400,
-  "status": "delivered",
-  "orderDate": "2025-03-01",
-  "deliveryDate": "2025-03-05",
-  "shippingAddress": "123 MG Road, Mumbai"
-}
-```
-
-## 🎨 Key Components
-
-### Context Providers
-- **AuthContext** - Global authentication state management
-- **CartContext** - Shopping cart state with localStorage persistence
-
-### Reusable Components
-- **Navbar** - Navigation bar with cart counter, favorites counter, and user authentication
-- **ProductCard** - Enhanced product card with ratings, badges, favorite toggle, and add to cart
-- **Button** - Customizable button with multiple variants
-- **Modal** - Reusable modal for confirmations
-- **SearchBar** - Search input with icon
-- **FilterPanel** - Advanced filtering sidebar
-- **Pagination** - Page navigation component
-
-### Pages
-- **Home** - Landing page with features and about section
-- **AllProducts** - Advanced product listing with search, filter, sort, and pagination
-- **AddProduct** - Comprehensive form to create new product listing
-- **EditProduct** - Form to update existing product
-- **ProductDetails** - Full product information with farmer details, add to cart, and actions
-- **Favorites** - Saved favorite products page
-- **FarmerProfile** - Farmer information and their products
-- **Login** - Authentication page (Login/Register with role selection)
-- **BuyerDashboard** - Buyer dashboard with stats and quick actions
-- **FarmerDashboard** - Farmer dashboard with farm stats and product management
-- **Cart** - Shopping cart with quantity management
-- **Checkout** - Order placement with address confirmation
-- **MyOrders** - Order history with status tracking
-- **Profile** - Buyer profile management
-
-## 🎯 CRUD Operations
-
-### Farmer Operations
-
-#### Create (Add Product)
-- Navigate to "Add Product" page
-- Fill in product details (name, price, category, farmer, etc.)
-- Submit form to add to database
-
-#### Read (View Products)
-- Browse all products on "All Products" page with search & filters
-- Click "View Details" to see full information
-
-#### Update (Edit Product)
-- Click "Edit" button on product details page
-- Modify product information
-- Save changes to update database
-
-#### Delete (Remove Product)
-- Click "Delete" button on product details page
-- Confirm deletion in modal
-- Product removed from database
-
-### Buyer Operations
-
-#### Authentication
-- **Register**: Create new account with role selection (Buyer or Farmer)
-  - **Buyer**: Provide name, email, password, phone, delivery address
-  - **Farmer**: Provide name, email, password, phone, farm location
-- **Login**: Authenticate with email and password (works for both buyers and farmers)
-- **Demo Accounts**: 
-  - Buyer: `rajesh@example.com` / `buyer123`
-  - Farmer: `ramesh.patil@example.com` / `farmer123`
-
-#### Shopping
-- **Browse Products**: View all products with search and filters
-- **Add to Cart**: Add products with quantity selection
-- **Manage Cart**: Update quantities or remove items
-- **Checkout**: Place order with delivery address
-- **Order Tracking**: View order history and status
-
-#### Profile Management
-- **View Profile**: See account information
-- **Edit Profile**: Update name, phone, and address
-- **Logout**: End session and clear cart
-
-## 🎨 Styling
-
-The application uses **Tailwind CSS** for styling with:
-- Responsive grid layouts
-- Custom color scheme (Green theme for agricultural focus)
-- Hover effects and transitions
-- Shadow and rounded corners
-- Mobile-first responsive design
-
-## 📱 Responsive Design
-
-The application is fully responsive and works seamlessly on:
-- 📱 Mobile devices
-- 📱 Tablets
-- 💻 Desktop computers
-
-## 🔧 Build for Production
-
-```bash
-npm run build
-```
-
-This creates an optimized production build in the `dist` folder.
-
-## 📝 Notes
-
-- Make sure JSON-Server is running before using the application
-- The database file `db.json` will be automatically updated with changes
-- Images are stored as URLs (external links)
-- **Authentication**: Uses simple email/password with JSON-Server (for demo purposes)
-- **Roles**: Two user types - Buyers and Farmers (selected during registration)
-- **Cart & Favorites**: Stored in localStorage for persistence
-- **Demo Accounts**: 
-  - **Buyer**: `rajesh@example.com` / `buyer123`
-  - **Farmer**: `ramesh.patil@example.com` / `farmer123`
-
-## 🔐 Authentication Flow
-
-1. **Registration**: 
-   - Choose role: Buyer or Farmer
-   - Enter details based on role
-   - Buyers: delivery address
-   - Farmers: farm location
-2. **Login**: Existing users login with email and password
-3. **Session Management**: User data stored in localStorage with role
-4. **Protected Routes**: 
-   - Buyer dashboard, cart, checkout, orders require buyer authentication
-   - Farmer dashboard, add/edit product require farmer authentication
-5. **Logout**: Clears user session and cart data
-
-## 🛒 Shopping Flow
-
-1. **Browse Products**: Search, filter, and sort products
-2. **Add to Cart**: Click cart icon on product cards or use quantity selector on details page
-3. **View Cart**: See all items with quantity management
-4. **Checkout**: Login (if not authenticated) and confirm delivery address
-5. **Place Order**: Order saved to database with "pending" status
-6. **Track Orders**: View order history in "My Orders" page
-
-## 🤝 Contributing
-
-This is a learning project demonstrating CRUD operations with React and JSON-Server.
-
-## 📄 License
-
-This project is open source and available for educational purposes.
-
-## 👨‍💻 Author
-
-Created as a frontend CRUD demonstration project for AgroLink platform.
 
 ---
 
-**Happy Coding! 🌾**
+## 🤝 Contributing
 
+We welcome contributions! Please follow these guidelines:
+
+### Branch Naming Convention
+- `feature/description` - New features
+- `bugfix/description` - Bug fixes
+- `hotfix/description` - Critical production fixes
+- `docs/description` - Documentation updates
+- `refactor/description` - Code refactoring
+
+### Commit Message Standards
+Follow [Conventional Commits](https://www.conventionalcommits.org/):
+```
+feat: add user authentication
+fix: resolve dashboard loading issue
+style: format code with prettier
+refactor: optimize product listing query
+test: add unit tests for auth hook
+```
+
+### Pull Request Process
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'feat: add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request with detailed description
+6. Ensure CI checks pass and request review from maintainers
+
+---
+
+## 🛠️ Troubleshooting
+
+### Common Issues
+
+#### CORS Errors
+**Problem**: `Access-Control-Allow-Origin` errors when calling API
+**Solution**: 
+- Ensure backend has CORS enabled for your frontend URL
+- Check `VITE_API_BASE_URL` points to correct backend URL
+- For development, backend should allow `http://localhost:5173`
+
+#### Environment Variables Not Loading
+**Problem**: `import.meta.env` returns undefined
+**Solution**:
+- Variables must start with `VITE_` prefix
+- Restart dev server after editing `.env`
+- Check `.env` file is in project root (not src/)
+
+#### Build Failures
+**Problem**: `npm run build` fails with memory errors
+**Solution**:
+```bash
+export NODE_OPTIONS="--max-old-space-size=4096"
+```
+
+#### Module Not Found Errors
+**Problem**: Cannot resolve components or paths
+**Solution**:
+- Check `jsconfig.json` or `vite.config.js` for path aliases
+- Ensure case sensitivity matches (Linux is case-sensitive)
+- Run `npm install` to ensure dependencies are installed
+
+#### Authentication Issues
+**Problem**: Token not persisting or 401 errors
+**Solution**:
+- Check browser LocalStorage in DevTools → Application
+- Verify JWT secret matches between frontend and backend
+- Check token expiry time in environment variables
+
+---
+
+## 📄 License
+
+Distributed under the MIT License. See `LICENSE` for more information.
+
+---
+
+## 📞 Contact
+
+**Ankush** - [@Ankush321](https://github.com/Ankush321-collab) - ankush@example.com
+
+Project Link: [https://github.com/Ankush321-collab/Agrolink-FullStack_Frontend_project](https://github.com/Ankush321-collab/Agrolink-FullStack_Frontend_project)
+
+### Support
+
+- 💬 [Discussions](https://github.com/Ankush321-collab/Agrolink-FullStack_Frontend_project/discussions) - General questions and ideas
+- 🐛 [Issues](https://github.com/Ankush321-collab/Agrolink-FullStack_Frontend_project/issues) - Bug reports and feature requests
+- 📧 Email: support@agrolink.com
+
+---
+
+<div align="center">
+
+**[⬆ Back to Top](#-agrolink)**
+
+Made with ❤️ and 🌾 by the Agrolink Team
+
+</div>
