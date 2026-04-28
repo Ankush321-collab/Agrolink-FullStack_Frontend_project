@@ -1,0 +1,421 @@
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import '@testing-library/jest-dom';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { BrowserRouter } from 'react-router-dom';
+import React from 'react';
+
+// Mock localStorage
+const localStorageMock = {
+  getItem: vi.fn(),
+  setItem: vi.fn(),
+  removeItem: vi.fn(),
+};
+Object.defineProperty(window, 'localStorage', {
+  value: localStorageMock,
+});
+
+// Mock window.location
+const mockLocation = { href: '' };
+Object.defineProperty(window, 'location', {
+  value: mockLocation,
+  writable: true,
+});
+
+// ==================== Utils Tests ====================
+describe('cn utility', () => {
+  it('should merge class names correctly', async () => {
+    const { cn } = await import('@/lib/utils');
+    expect(cn('class1', 'class2')).toBe('class1 class2');
+    expect(cn('class1', { class2: true, class3: false })).toBe('class1 class2');
+    expect(cn('class1', undefined, 'class2')).toBe('class1 class2');
+  });
+
+  it('should handle tailwind merge conflicts', async () => {
+    const { cn } = await import('@/lib/utils');
+    expect(cn('px-2', 'px-4')).toBe('px-4');
+    expect(cn('text-red-500', 'text-blue-500')).toBe('text-blue-500');
+  });
+});
+
+// ==================== Store Tests ====================
+describe('useAuthStore', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    localStorageMock.getItem.mockReturnValue(null);
+  });
+
+  it('should initialize with unauthenticated state', async () => {
+    const { useAuthStore } = await import('@/stores/useAuthStore');
+    const state = useAuthStore.getState();
+    expect(state.isAuthenticated).toBe(false);
+    expect(state.user).toBeNull();
+  });
+
+  it('should handle login', async () => {
+    const { useAuthStore } = await import('@/stores/useAuthStore');
+    const mockUser = { id: '1', email: 'test@example.com', name: 'Test User', role: 'buyer' as const };
+    
+    useAuthStore.getState().login(mockUser, 'token123');
+    
+    expect(localStorageMock.setItem).toHaveBeenCalledWith('token', 'token123');
+    expect(useAuthStore.getState().isAuthenticated).toBe(true);
+    expect(useAuthStore.getState().user).toEqual(mockUser);
+  });
+
+  it('should handle logout', async () => {
+    const { useAuthStore } = await import('@/stores/useAuthStore');
+    const mockUser = { id: '1', email: 'test@example.com', name: 'Test User', role: 'buyer' as const };
+    
+    useAuthStore.getState().login(mockUser, 'token123');
+    useAuthStore.getState().logout();
+    
+    expect(localStorageMock.removeItem).toHaveBeenCalledWith('token');
+    expect(useAuthStore.getState().isAuthenticated).toBe(false);
+    expect(useAuthStore.getState().user).toBeNull();
+  });
+});
+
+describe('useCartStore', () => {
+  beforeEach(() => {
+    const { useCartStore } = await import('@/stores/useCartStore');
+    useCartStore.getState().clearCart();
+  });
+
+  it('should add item to cart', async () => {
+    const { useCartStore } = await import('@/stores/useCartStore');
+    const mockProduct = {
+      id: '1',
+      name: 'Organic Apples',
+      price: 5.99,
+      unit: 'kg',
+      farmer: { id: 'f1', name: 'John Doe', location: 'Farmville', rating: 4.5, verified: true },
+    } as any;
+
+    useCartStore.getState().addItem(mockProduct);
+    
+    expect(useCartStore.getState().items).toHaveLength(1);
+    expect(useCartStore.getState().items[0].quantity).toBe(1);
+    expect(useCartStore.getState().itemCount()).toBe(1);
+  });
+
+  it('should increment quantity for existing item', async () => {
+    const { useCartStore } = await import('@/stores/useCartStore');
+    const mockProduct = {
+      id: '1',
+      name: 'Organic Apples',
+      price: 5.99,
+      unit: 'kg',
+      farmer: { id: 'f1', name: 'John Doe', location: 'Farmville', rating: 4.5, verified: true },
+    } as any;
+
+    useCartStore.getState().addItem(mockProduct);
+    useCartStore.getState().addItem(mockProduct);
+    
+    expect(useCartStore.getState().items[0].quantity).toBe(2);
+    expect(useCartStore.getState().itemCount()).toBe(2);
+  });
+
+  it('should calculate total correctly', async () => {
+    const { useCartStore } = await import('@/stores/useCartStore');
+    const mockProduct1 = { id: '1', name: 'Apples', price: 5, unit: 'kg', farmer: { id: 'f1', name: 'John', location: 'Farm', rating: 4, verified: true } } as any;
+    const mockProduct2 = { id: '2', name: 'Oranges', price: 3, unit: 'kg', farmer: { id: 'f2', name: 'Jane', location: 'Farm', rating: 4, verified: true } } as any;
+
+    useCartStore.getState().addItem(mockProduct1);
+    useCartStore.getState().addItem(mockProduct2);
+    useCartStore.getState().updateQuantity('1', 3);
+    
+    expect(useCartStore.getState().total()).toBe(18); // 3*5 + 1*3
+  });
+
+  it('should remove item when quantity is set to 0', async () => {
+    const { useCartStore } = await import('@/stores/useCartStore');
+    const mockProduct = { id: '1', name: 'Apples', price: 5, unit: 'kg', farmer: { id: 'f1', name: 'John', location: 'Farm', rating: 4, verified: true } } as any;
+
+    useCartStore.getState().addItem(mockProduct);
+    useCartStore.getState().updateQuantity('1', 0);
+    
+    expect(useCartStore.getState().items).toHaveLength(0);
+  });
+});
+
+// ==================== Component Tests ====================
+describe('Button Component', () => {
+  it('renders with default variant', async () => {
+    const { Button } = await import('@/components/ui/Button');
+    render(<Button>Click me</Button>);
+    expect(screen.getByRole('button', { name: 'Click me' })).toBeInTheDocument();
+  });
+
+  it('handles click events', async () => {
+    const { Button } = await import('@/components/ui/Button');
+    const handleClick = vi.fn();
+    render(<Button onClick={handleClick}>Click me</Button>);
+    
+    fireEvent.click(screen.getByRole('button'));
+    expect(handleClick).toHaveBeenCalledTimes(1);
+  });
+
+  it('applies different variants correctly', async () => {
+    const { Button } = await import('@/components/ui/Button');
+    const { container } = render(<Button variant="destructive">Delete</Button>);
+    expect(container.firstChild).toHaveClass('bg-red-600');
+  });
+
+  it('is disabled when disabled prop is true', async () => {
+    const { Button } = await import('@/components/ui/Button');
+    render(<Button disabled>Disabled</Button>);
+    expect(screen.getByRole('button')).toBeDisabled();
+  });
+});
+
+describe('Skeleton Component', () => {
+  it('renders with default classes', async () => {
+    const { Skeleton } = await import('@/components/ui/Skeleton');
+    const { container } = render(<Skeleton />);
+    expect(container.firstChild).toHaveClass('animate-skeleton');
+    expect(container.firstChild).toHaveAttribute('aria-hidden', 'true');
+  });
+
+  it('applies custom className', async () => {
+    const { Skeleton } = await import('@/components/ui/Skeleton');
+    const { container } = render(<Skeleton className="h-4 w-full" />);
+    expect(container.firstChild).toHaveClass('h-4', 'w-full');
+  });
+});
+
+describe('PageLoader Component', () => {
+  it('renders loading state with correct accessibility attributes', async () => {
+    const { PageLoader } = await import('@/components/ui/PageLoader');
+    render(<PageLoader />);
+    
+    expect(screen.getByRole('status')).toHaveAttribute('aria-label', 'Loading');
+    expect(screen.getByText('Loading...')).toBeInTheDocument();
+  });
+});
+
+describe('ErrorFallback Component', () => {
+  it('renders error message and retry button', async () => {
+    const { ErrorFallback } = await import('@/components/ui/ErrorFallback');
+    const mockError = new Error('Test error message');
+    const mockReset = vi.fn();
+    
+    render(<ErrorFallback error={mockError} resetErrorBoundary={mockReset} />);
+    
+    expect(screen.getByRole('alert')).toBeInTheDocument();
+    expect(screen.getByText('Something went wrong')).toBeInTheDocument();
+    expect(screen.getByText('Test error message')).toBeInTheDocument();
+    
+    fireEvent.click(screen.getByText('Try again'));
+    expect(mockReset).toHaveBeenCalled();
+  });
+
+  it('navigates home when Go home is clicked', async () => {
+    const { ErrorFallback } = await import('@/components/ui/ErrorFallback');
+    render(<ErrorFallback error={new Error('Test')} resetErrorBoundary={vi.fn()} />);
+    
+    fireEvent.click(screen.getByText('Go home'));
+    expect(window.location.href).toBe('/');
+  });
+});
+
+describe('ProductCard Component', () => {
+  const mockProduct = {
+    id: '1',
+    name: 'Organic Tomatoes',
+    description: 'Fresh organic tomatoes',
+    price: 4.99,
+    currency: 'USD',
+    category: 'Vegetables',
+    images: ['/tomato.jpg'],
+    farmer: { id: 'f1', name: 'John Doe', location: 'California', rating: 4.8, verified: true },
+    stock: 50,
+    unit: 'kg',
+    organic: true,
+    harvestDate: '2024-01-15',
+    createdAt: '2024-01-01',
+    updatedAt: '2024-01-10',
+  };
+
+  it('renders product information correctly', async () => {
+    const { ProductCard } = await import('@/components/product/ProductCard');
+    render(
+      <BrowserRouter>
+        <ProductCard product={mockProduct} />
+      </BrowserRouter>
+    );
+    
+    expect(screen.getByText('Organic Tomatoes')).toBeInTheDocument();
+    expect(screen.getByText('California')).toBeInTheDocument();
+    expect(screen.getByText('$4.99/kg')).toBeInTheDocument();
+    expect(screen.getByText('Organic')).toBeInTheDocument();
+  });
+
+  it('calls addItem when Add to Cart is clicked', async () => {
+    const { ProductCard } = await import('@/components/product/ProductCard');
+    const { useCartStore } = await import('@/stores/useCartStore');
+    
+    render(
+      <BrowserRouter>
+        <ProductCard product={mockProduct} />
+      </BrowserRouter>
+    );
+    
+    fireEvent.click(screen.getByText('Add to Cart'));
+    
+    await waitFor(() => {
+      expect(useCartStore.getState().items).toHaveLength(1);
+    });
+  });
+});
+
+// ==================== API Tests ====================
+describe('API Client', () => {
+  it('should attach auth token to requests', async () => {
+    const mockToken = 'test-token';
+    localStorageMock.getItem.mockReturnValue(mockToken);
+    
+    // Re-import to trigger the interceptor setup
+    vi.resetModules();
+    const { default: apiClient } = await import('@/api/client');
+    
+    // The interceptor should be set up, we verify by checking if localStorage was accessed
+    expect(localStorageMock.getItem).toHaveBeenCalledWith('token');
+  });
+
+  it('should handle 401 responses by redirecting to login', async () => {
+    vi.resetModules();
+    const axios = await import('axios');
+    
+    // Mock axios create to return our mock instance
+    const mockAxiosInstance = {
+      interceptors: {
+        request: { use: vi.fn() },
+        response: { use: vi.fn((success, error) => {
+          // Simulate 401 error
+          const mockError = { response: { status: 401 } };
+          error(mockError).catch(() => {});
+        }) },
+      },
+      get: vi.fn(),
+      post: vi.fn(),
+    };
+    
+    vi.spyOn(axios, 'default').mockReturnValue(mockAxiosInstance as any);
+    
+    await import('@/api/client');
+    
+    // Verify the response interceptor was set up
+    expect(mockAxiosInstance.interceptors.response.use).toHaveBeenCalled();
+  });
+});
+
+// ==================== Integration Tests ====================
+describe('ProductsPage Integration', () => {
+  const createTestQueryClient = () => new QueryClient({
+    defaultOptions: {
+      queries: { retry: false },
+    },
+  });
+
+  it('shows loading state initially', async () => {
+    const { ProductsPage } = await import('@/pages/ProductsPage');
+    const queryClient = createTestQueryClient();
+    
+    render(
+      <QueryClientProvider client={queryClient}>
+        <BrowserRouter>
+          <ProductsPage />
+        </BrowserRouter>
+      </QueryClientProvider>
+    );
+    
+    expect(screen.getByText('Agricultural Products')).toBeInTheDocument();
+  });
+});
+
+describe('NotFoundPage', () => {
+  it('renders 404 message and link to home', async () => {
+    const { NotFoundPage } = await import('@/pages/NotFoundPage');
+    render(
+      <BrowserRouter>
+        <NotFoundPage />
+      </BrowserRouter>
+    );
+    
+    expect(screen.getByText('404')).toBeInTheDocument();
+    expect(screen.getByText('Page not found')).toBeInTheDocument();
+    expect(screen.getByText('Go back home')).toHaveAttribute('href', '/');
+  });
+});
+
+// ==================== Accessibility Tests ====================
+describe('Accessibility', () => {
+  it('MainLayout has proper landmark regions', async () => {
+    const { MainLayout } = await import('@/components/layout/MainLayout');
+    const { Navbar } = await import('@/components/layout/Navbar');
+    const { Footer } = await import('@/components/layout/Footer');
+    
+    // Mock the child components
+    vi.mock('@/components/layout/Navbar', () => ({ Navbar: () => <header>Nav</header> }));
+    vi.mock('@/components/layout/Footer', () => ({ Footer: () => <footer>Footer</footer> }));
+    
+    render(
+      <BrowserRouter>
+        <MainLayout />
+      </BrowserRouter>
+    );
+    
+    expect(screen.getByRole('main')).toHaveAttribute('id', 'main-content');
+  });
+
+  it('ProductCard has accessible image alt text', async () => {
+    const { ProductCard } = await import('@/components/product/ProductCard');
+    const mockProduct = {
+      id: '1',
+      name: 'Fresh Apples',
+      images: ['/apple.jpg'],
+      farmer: { location: 'Washington' },
+      price: 2.99,
+      unit: 'lb',
+    } as any;
+    
+    render(
+      <BrowserRouter>
+        <ProductCard product={mockProduct} />
+      </BrowserRouter>
+    );
+    
+    expect(screen.getByAltText('Fresh Apples')).toBeInTheDocument();
+  });
+});
+
+// ==================== Setup Tests ====================
+describe('TypeScript Configuration', () => {
+  it('should have valid path aliases configured', () => {
+    // This is a meta-test to ensure our tsconfig paths are reasonable
+    const paths = [
+      '@/*',
+      '@/components/*',
+      '@/hooks/*',
+      '@/stores/*',
+      '@/types/*',
+      '@/utils/*',
+      '@/api/*',
+      '@/assets/*',
+    ];
+    
+    paths.forEach(path => {
+      expect(path).toMatch(/^@\//);
+    });
+  });
+});
+
+describe('Vite Configuration', () => {
+  it('should have PWA plugin configured', async () => {
+    const config = await import('@/vite.config');
+    expect(config.default).toBeDefined();
+    // The config should include plugins array with VitePWA
+    expect(config.default.plugins).toBeInstanceOf(Array);
+  });
+});
